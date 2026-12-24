@@ -29,3 +29,17 @@ Grafana: http://localhost:3000 (admin/admin), dashboard "JMeter (via prometheus 
 
 This installs JMeter, the Prometheus plugin, configures `user.properties`,
 starts the monitoring stack, and opens the firewall port for Prometheus scraping.
+
+## Target system under test
+
+This test plan targets the shop API from:
+https://github.com/qqslava/qa-portfolio-shop
+
+Before running the load test, start it:
+```bash
+git clone https://github.com/qqslava/qa-portfolio-shop.git
+cd qa-portfolio-shop
+docker compose up -d
+```
+
+The test plan expects the API at `http://localhost:8000` (see `HTTP Request Defaults` in `loadtest.jmx`).
