@@ -1,0 +1,31 @@
+{
+  "description": "Parse uvicorn / FastAPI log lines of qa_api",
+  "processors": [
+    {
+      "grok": {
+        "field": "message",
+        "patterns": [
+          "^%{LOGLEVEL:log.level}:\\s+%{IP:client.ip}:%{NUMBER:client.port:int} - \"%{WORD:http.request.method} %{NOTSPACE:url.original} HTTP/%{NUMBER:http.version}\" %{NUMBER:http.response.status_code:int}",
+          "^%{LOGLEVEL:log.level}:\\s+%{GREEDYDATA:event.reason}"
+        ],
+        "ignore_failure": true
+      }
+    },
+    { "lowercase": { "field": "log.level", "ignore_missing": true } },
+    {
+      "grok": {
+        "field": "url.original",
+        "patterns": ["^%{URIPATH:url.path}"],
+        "ignore_missing": true,
+        "ignore_failure": true
+      }
+    },
+    {
+      "script": {
+        "description": "labels.status_class = 2xx / 4xx / 5xx",
+        "ignore_failure": true,
+        "source": "def h = ctx.http; if (h != null && h.response != null && h.response.status_code != null) { if (ctx.labels == null) { ctx.labels = [:]; } ctx.labels.status_class = (((int) h.response.status_code) / 100) + 'xx'; }"
+      }
+    }
+  ]
+}

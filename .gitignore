@@ -1,0 +1,6 @@
+*.jtl
+*.log
+jmeter.log
+/monitoring/logs/
+*.html
+report*/

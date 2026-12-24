@@ -1,0 +1,22 @@
+filebeat.inputs:
+  - type: filestream
+    id: qa-api
+    paths:
+      - /logs/*.log
+    parsers:
+      - multiline:
+          type: pattern
+          pattern: '^(DEBUG|INFO|WARNING|ERROR|CRITICAL):'
+          negate: true
+          match: after
+    processors:
+      - add_fields:
+          target: service
+          fields:
+            name: qa-api
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  pipeline: qa-api-logs
+
+logging.level: warning
