@@ -20,3 +20,12 @@ jmeter -n -t jmeter/loadtest.jmx -l /tmp/report.jtl
 ```
 
 Grafana: http://localhost:3000 (admin/admin), dashboard "JMeter (via prometheus exporter)"
+
+## Quick start
+
+```bash
+./setup.sh
+```
+
+This installs JMeter, the Prometheus plugin, configures `user.properties`,
+starts the monitoring stack, and opens the firewall port for Prometheus scraping.
